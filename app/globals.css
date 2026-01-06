@@ -1,0 +1,347 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Lite Green and White theme with subtle structure */
+  --background: oklch(0.99 0.01 160);
+  --foreground: oklch(0.15 0.02 160);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.02 160);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 160);
+  --primary: oklch(60.252% 0.09938 158.983);
+  --primary-foreground: oklch(0.15 0.02 160);
+  --secondary: oklch(0.98 0.01 160);
+  --secondary-foreground: oklch(0.25 0.05 160);
+  --muted: oklch(0.96 0.015 160);
+  --muted-foreground: oklch(0.45 0.04 160);
+  --accent: oklch(60.252% 0.09938 158.983);
+  --accent-foreground: oklch(0.15 0.02 160);
+  --destructive: oklch(0.7 0.2 25);
+  --destructive-foreground: oklch(0.99 0.01 160);
+  --border: oklch(0.9 0.03 160); /* Subtle border color */
+  --input: oklch(0.97 0.015 160);
+  --ring:  oklch(60.252% 0.09938 158.983);
+  
+  --chart-1:  oklch(60.252% 0.09938 158.983);
+  --chart-2: oklch(0.65 0.12 140);
+  --chart-3:  oklch(60.252% 0.09938 158.983);
+  --chart-4: oklch(0.7 0.15 120);
+  --chart-5: oklch(0.6 0.1 200);
+  
+  --radius: 0.75rem;
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.15 0.02 160);
+  --sidebar-primary:  oklch(60.252% 0.09938 158.983);
+  --sidebar-primary-foreground: oklch(0.15 0.02 160);
+  --sidebar-accent: oklch(0.98 0.01 160);
+  --sidebar-accent-foreground: oklch(0.25 0.05 160);
+  --sidebar-border: oklch(0.92 0.02 160);
+  --sidebar-ring: oklch(60.252% 0.09938 158.983);
+}
+
+.dark {
+  --background: oklch(0.12 0.02 160);
+  --foreground: oklch(0.92 0.01 160);
+  --card: oklch(0.16 0.03 160);
+  --card-foreground: oklch(0.92 0.01 160);
+  --popover: oklch(0.16 0.03 160);
+  --popover-foreground: oklch(0.92 0.01 160);
+  --primary:  oklch(60.252% 0.09938 158.983);
+  --primary-foreground: oklch(0.12 0.02 160);
+  --secondary: oklch(0.18 0.03 160);
+  --secondary-foreground: oklch(0.92 0.01 160);
+  --muted: oklch(0.2 0.04 160);
+  --muted-foreground: oklch(0.65 0.05 160);
+  --accent: oklch(0.7 0.12 160);
+  --accent-foreground: oklch(0.12 0.02 160);
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.92 0.01 160);
+  --border: oklch(0.25 0.05 160);
+  --input: oklch(0.2 0.04 160);
+  --ring: oklch(0.7 0.12 160);
+  
+  --chart-1: oklch(0.7 0.12 160);
+  --chart-2: oklch(0.6 0.15 140);
+  --chart-3: oklch(0.75 0.1 180);
+  --chart-4: oklch(0.65 0.18 120);
+  --chart-5: oklch(0.55 0.12 200);
+  
+  --sidebar: oklch(0.16 0.03 160);
+  --sidebar-foreground: oklch(0.92 0.01 160);
+  --sidebar-primary: oklch(0.7 0.12 160);
+  --sidebar-primary-foreground: oklch(0.12 0.02 160);
+  --sidebar-accent: oklch(0.2 0.04 160);
+  --sidebar-accent-foreground: oklch(0.92 0.01 160);
+  --sidebar-border: oklch(0.25 0.05 160);
+  --sidebar-ring: oklch(0.7 0.12 160);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  
+  /* Subtle borders and shadows */
+  --border-width: 1px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 8px 24px rgba(0, 0, 0, 0.1);
+  
+  /* Color mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Special surfaces */
+  --color-surface-50: oklch(0.98 0.01 160);
+  --color-surface-100: oklch(0.96 0.015 160);
+  --color-surface-200: oklch(0.94 0.02 160);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Clean scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/30;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent;
+  }
+  
+  /* Better selection */
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+}
+
+@layer components {
+  /* Dashboard Cards - Subtle and clean */
+  .dashboard-card {
+    @apply bg-card/80 backdrop-blur-sm rounded-xl p-6;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+  }
+  
+  .dashboard-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent);
+  }
+  
+  /* Metric Cards - Even more subtle */
+  .metric-card {
+    @apply bg-surface-50 p-4 rounded-lg;
+    border: 1px solid var(--border);
+  }
+  
+  /* Stats Highlight Cards */
+  .stat-highlight {
+    @apply bg-gradient-to-br from-primary/10 to-transparent p-4 rounded-xl;
+    border: 1px solid var(--border);
+  }
+  
+  /* Production Section */
+  .production-section {
+    @apply bg-surface-100/50 p-6 rounded-2xl;
+    border: 1px solid var(--border);
+  }
+  
+  /* Overheads Section */
+  .overheads-section {
+    @apply space-y-4;
+  }
+  
+  .overhead-item {
+    @apply flex justify-between items-center py-3 px-4 rounded-lg;
+    background: linear-gradient(90deg, var(--muted) 0%, transparent 100%);
+  }
+  
+  /* Buttons */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-4 py-2 rounded-lg
+           font-medium hover:bg-primary/90 transition-colors
+           active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground px-4 py-2 rounded-lg
+           font-medium hover:bg-secondary/80 transition-colors
+           border border-border;
+  }
+  
+  /* Sign Out Button */
+  .btn-signout {
+    @apply text-foreground/80 hover:text-primary hover:bg-primary/10
+           px-4 py-2 rounded-lg transition-colors font-medium;
+  }
+}
+
+@layer utilities {
+  /* Text Styles */
+  .text-display {
+    @apply text-3xl font-bold tracking-tight;
+  }
+  
+  .text-title {
+    @apply text-xl font-semibold;
+  }
+  
+  .text-subtitle {
+    @apply text-sm text-muted-foreground font-medium;
+  }
+  
+  /* Metric Values */
+  .metric-value-large {
+    @apply text-3xl font-bold;
+  }
+  
+  .metric-value-medium {
+    @apply text-2xl font-bold;
+  }
+  
+  .metric-change-positive {
+    @apply text-chart-4 font-medium flex items-center gap-1;
+  }
+  
+  .metric-change-negative {
+    @apply text-destructive font-medium flex items-center gap-1;
+  }
+  
+  /* Grid Layouts */
+  .grid-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .grid-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  /* Spacing */
+  .section-spacing {
+    @apply mb-8;
+  }
+  
+  /* Divider */
+  .divider-subtle {
+    @apply h-px bg-border/50 my-4;
+  }
+  
+  /* Badges */
+  .badge {
+    @apply px-2 py-1 rounded-md text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply bg-chart-4/20 text-chart-4;
+  }
+  
+  .badge-warning {
+    @apply bg-amber-500/20 text-amber-600;
+  }
+  
+  /* Charts */
+  .chart-container {
+    @apply bg-surface-50/50 p-4 rounded-xl;
+    border: 1px solid var(--border);
+  }
+  
+  /* Loading States */
+  .skeleton {
+    @apply bg-muted animate-pulse rounded;
+  }
+  
+  /* Glass Effects */
+  .glass-panel {
+    @apply bg-white/70 dark:bg-black/30 backdrop-blur-sm;
+    border: 1px solid var(--border);
+  }
+}
+
+/* Dark mode specific adjustments */
+.dark .dashboard-card {
+  @apply bg-card/90;
+}
+
+.dark .metric-card {
+  background: linear-gradient(135deg, var(--muted) 0%, transparent 100%);
+}
+
+.dark .overhead-item {
+  background: linear-gradient(90deg, var(--muted) 0%, transparent 100%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .grid-dashboard {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .grid-metrics {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-card {
+    @apply p-4;
+  }
+}
